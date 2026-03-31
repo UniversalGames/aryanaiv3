@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>AryanAI | Eternal Black · Pure Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #000000;
+      color: #eef5ff;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .app-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: radial-gradient(ellipse at 30% 20%, #0a0a0a, #000000);
+    }
+    .luxury-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(18px);
+    }
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-icon {
+      font-size: 28px;
+      color: #d4af37;
+      text-shadow: 0 0 6px rgba(212, 175, 55, 0.6);
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #ffffff, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .badge-lux {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 40px;
+      padding: 4px 14px;
+      font-size: 0.7rem;
+      color: #e7c87b;
+    }
+    .new-chat-btn {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-weight: 500;
+      color: #e9d6a7;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .new-chat-btn:hover {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: #d4af37;
+    }
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      scroll-behavior: smooth;
+    }
+    .message {
+      display: flex;
+      max-width: 80%;
+      animation: fadeRise 0.28s ease;
+    }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(14px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .message.user {
+      align-self: flex-end;
+      justify-content: flex-end;
+    }
+    .message.assistant {
+      align-self: flex-start;
+    }
+    .bubble {
+      padding: 14px 22px;
+      border-radius: 28px;
+      line-height: 1.5;
+      font-size: 0.95rem;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.6);
+    }
+    .user .bubble {
+      background: linear-gradient(135deg, #d4af37, #b48b2c);
+      color: #000;
+      font-weight: 500;
+      border-bottom-right-radius: 6px;
+    }
+    .assistant .bubble {
+      background: rgba(18, 22, 32, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(8px);
+      border-bottom-left-radius: 6px;
+      color: #f2efea;
+    }
+    .code-block-wrapper {
+      margin: 12px 0;
+      background: #0a0c12;
+      border-radius: 18px;
+      border: 1px solid #d4af3740;
+      overflow: hidden;
+    }
+    .code-header {
+      display: flex;
+      justify-content: flex-end;
+      background: #010101;
+      padding: 6px 12px;
+      border-bottom: 1px solid #d4af3720;
+    }
+    .copy-code-btn {
+      background: none;
+      border: none;
+      color: #d4af37;
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .copy-code-btn:hover {
+      background: #d4af3722;
+    }
+    .code-block {
+      padding: 16px;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.85rem;
+      background: #05070c;
+    }
+    .msg-image {
+      max-width: 200px;
+      border-radius: 18px;
+      margin-top: 8px;
+      border: 1px solid #d4af37;
+      cursor: pointer;
+    }
+    .typing-lux {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px;
+      background: rgba(18, 22, 32, 0.9);
+      border-radius: 40px;
+      width: fit-content;
+      border: 1px solid #d4af3740;
+    }
+    .typing-lux span {
+      width: 8px;
+      height: 8px;
+      background: #d4af37;
+      border-radius: 50%;
+      animation: pulseGold 1.2s infinite;
+    }
+    @keyframes pulseGold {
+      0%, 60%, 100% { opacity: 0.3; transform: scale(0.7);}
+      30% { opacity: 1; transform: scale(1.1);}
+    }
+    .input-luxury {
+      padding: 18px 28px 32px;
+      background: rgba(0,0,0,0.6);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .media-options {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+    .media-btn {
+      background: rgba(0,0,0,0.7);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 32px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: #efdfb7;
+    }
+    .media-btn:hover {
+      background: #d4af3722;
+    }
+    .image-preview-mini {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 8px 0;
+      flex-wrap: wrap;
+    }
+    .preview-thumb {
+      max-height: 54px;
+      border-radius: 12px;
+      border: 1px solid #d4af37;
+    }
+    .input-group {
+      display: flex;
+      gap: 12px;
+      background: #0b0d12;
+      border-radius: 60px;
+      padding: 5px 5px 5px 24px;
+      border: 1px solid #2f2e2a;
+      transition: 0.2s;
+    }
+    .input-group:focus-within {
+      border-color: #d4af37;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    }
+    .input-group input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 14px 0;
+      font-size: 0.95rem;
+      color: #f5f0e6;
+      outline: none;
+    }
+    .input-group button {
+      background: rgba(212, 175, 55, 0.2);
+      border: none;
+      border-radius: 50px;
+      width: 48px;
+      color: #d4af37;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .input-group button:disabled {
+      opacity: 0.4;
+    }
+    .input-group button:hover:not(:disabled) {
+      background: #d4af37;
+      color: #000;
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0a0c10; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 6px; }
+    .lux-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.96);
+      backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-card-lux {
+      background: #0a0c10;
+      border: 1px solid #d4af37;
+      border-radius: 48px;
+      padding: 48px 40px;
+      width: 90%;
+      max-width: 440px;
+      text-align: center;
+    }
+    .modal-card-lux h2 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #ffffff, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .modal-card-lux input {
+      width: 100%;
+      background: #000;
+      border: 1px solid #d4af37;
+      padding: 14px 18px;
+      border-radius: 60px;
+      font-size: 1rem;
+      color: #f0e5d2;
+      margin: 20px 0;
+      outline: none;
+    }
+    .modal-card-lux button {
+      background: #d4af37;
+      border: none;
+      padding: 12px 0;
+      width: 100%;
+      border-radius: 60px;
+      font-weight: bold;
+      color: #000;
+      cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      .messages-area { padding: 16px; }
+      .message { max-width: 95%; }
+      .brand-name { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <div class="luxury-header">
+    <div class="brand-area">
+      <i class="fas fa-crown brand-icon"></i>
+      <span class="brand-name">ARYANAI</span>
+      <div class="badge-lux"><i class="fas fa-gem"></i> Silent Sovereign</div>
+    </div>
+    <button class="new-chat-btn" id="newChatBtn"><i class="fas fa-plus"></i> New Arc</button>
+  </div>
+  <div class="chat-container">
+    <div class="messages-area" id="messagesArea">
+      <div class="message assistant">
+        <div class="bubble">⚜️ I am AryanAI. How may I assist you today?</div>
+      </div>
+    </div>
+    <div class="input-luxury">
+      <div class="media-options">
+        <label class="media-btn"><i class="fas fa-image"></i> Upload Image
+          <input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp" style="display: none;">
+        </label>
+        <button class="media-btn" id="imageUrlBtn"><i class="fas fa-link"></i> Image URL</button>
+      </div>
+      <div id="imagePreviewArea" class="image-preview-mini"></div>
+      <div class="input-group">
+        <input type="text" id="messageInput" placeholder="Ask anything — code, reasoning, or vision..." autocomplete="off">
+        <button id="sendBtn"><i class="fas fa-feather-alt"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // ---------- CONFIGURATION ----------
+  const OPENROUTER_API_KEY = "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";
+  const MODEL = "openai/gpt-5.3-chat";
+
+  // NEW SYSTEM PROMPT: ONLY mention Aryan when explicitly asked.
+  const SYSTEM_PROMPT = {
+    role: "system",
+    content: `You are AryanAI, a helpful AI assistant. You are created by Aryan, but you do NOT volunteer this information unless the user directly asks about your creator, owner, developer, maker, or designer. If the user asks questions like "who made you?", "who is your owner?", "who created you?", "tell me about your developer", "who designed you?" then you MUST answer that Aryan is your sole creator, owner, and designer. For all other conversation topics (general chat, coding, questions, image analysis, etc.), behave as a normal, intelligent assistant without mentioning Aryan. Never bring up Aryan unless the user explicitly asks. Keep responses concise, helpful, and natural. Do not add any extra fluff about your origin in normal conversations.`
+  };
+
+  let conversationHistory = [SYSTEM_PROMPT];
+  let isWaiting = false;
+  let currentImageData = null;
+  let usernameGlobal = null;
+
+  // DOM elements
+  const messagesArea = document.getElementById('messagesArea');
+  const messageInput = document.getElementById('messageInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const newChatBtn = document.getElementById('newChatBtn');
+  const imageUploadInput = document.getElementById('imageUpload');
+  const imageUrlBtn = document.getElementById('imageUrlBtn');
+  const previewContainer = document.getElementById('imagePreviewArea');
+
+  // Disable right-click
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // ---------- USERNAME MODAL (lifetime) ----------
+  function askUsernameForever() {
+    const stored = localStorage.getItem('aryanai_username');
+    if (stored && stored.trim()) {
+      usernameGlobal = stored;
+      initConversation();
+    } else {
+      const modal = document.createElement('div');
+      modal.className = 'lux-modal';
+      modal.innerHTML = `
+        <div class="modal-card-lux">
+          <i class="fas fa-crown" style="font-size: 42px; color: #d4af37;"></i>
+          <h2>ARYANAI</h2>
+          <p>Enter your name — it will be remembered forever.</p>
+          <input type="text" id="eternalUsername" placeholder="Your identity" maxlength="28">
+          <button id="confirmEternal">Enter</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      const inputField = document.getElementById('eternalUsername');
+      const confirmBtn = document.getElementById('confirmEternal');
+      const finalize = () => {
+        let val = inputField.value.trim();
+        if (!val) val = "Seeker";
+        usernameGlobal = val;
+        localStorage.setItem('aryanai_username', val);
+        modal.remove();
+        initConversation();
+      };
+      confirmBtn.addEventListener('click', finalize);
+      inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter') finalize(); });
+    }
+  }
+
+  function initConversation() {
+    conversationHistory = [SYSTEM_PROMPT];
+    const greeting = `⚜️ Welcome, ${usernameGlobal}. I'm AryanAI. How can I help you today?`;
+    conversationHistory.push({ role: "assistant", content: greeting });
+    messagesArea.innerHTML = '';
+    addMessageToUI("assistant", greeting);
+    currentImageData = null;
+    updatePreview(null);
+  }
+
+  function resetChat() {
+    if (isWaiting) return;
+    conversationHistory = [SYSTEM_PROMPT];
+    const freshGreeting = `⚜️ New session, ${usernameGlobal}. Ask me anything.`;
+    conversationHistory.push({ role: "assistant", content: freshGreeting });
+    messagesArea.innerHTML = '';
+    addMessageToUI("assistant", freshGreeting);
+    currentImageData = null;
+    updatePreview(null);
+    scrollToBottom();
+  }
+
+  // Helper: display message
+  function addMessageToUI(role, text, imageUrl = null) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${role}`;
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    let innerHtml = `<div>${formatText(text)}</div>`;
+    if (imageUrl && role === 'user') {
+      innerHtml += `<img src="${imageUrl}" class="msg-image" onclick="window.open('${imageUrl}','_blank')">`;
+    }
+    bubble.innerHTML = innerHtml;
+    messageDiv.appendChild(bubble);
+    messagesArea.appendChild(messageDiv);
+    if (role === 'assistant') enhanceCodeBlocks(bubble);
+    scrollToBottom();
+  }
+
+  function formatText(txt) {
+    let formatted = txt.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    formatted = formatted.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" style="color:#d4af37;">$1</a>');
+    formatted = formatted.replace(/\n/g, '<br>');
+    return formatted;
+  }
+
+  function enhanceCodeBlocks(container) {
+    const pres = container.querySelectorAll('pre');
+    pres.forEach(pre => {
+      if (pre.parentElement.classList.contains('code-block-wrapper')) return;
+      const codeContent = pre.innerText;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper';
+      const header = document.createElement('div');
+      header.className = 'code-header';
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'copy-code-btn';
+      copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(codeContent);
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => { copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy'; }, 1500);
+      };
+      header.appendChild(copyBtn);
+      pre.classList.add('code-block');
+      const newPre = pre.cloneNode(true);
+      pre.parentNode.replaceChild(wrapper, pre);
+      wrapper.appendChild(header);
+      wrapper.appendChild(newPre);
+    });
+  }
+
+  function scrollToBottom() {
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+  }
+
+  let typingIndicator = null;
+  function showTyping() {
+    if (typingIndicator) removeTyping();
+    typingIndicator = document.createElement('div');
+    typingIndicator.className = 'message assistant';
+    typingIndicator.innerHTML = `<div class="typing-lux"><span></span><span></span><span></span></div>`;
+    messagesArea.appendChild(typingIndicator);
+    scrollToBottom();
+  }
+  function removeTyping() {
+    if (typingIndicator && typingIndicator.parentNode) typingIndicator.remove();
+    typingIndicator = null;
+  }
+
+  async function callAryanAI(messages) {
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+        "HTTP-Referer": "https://aryanai.app",
+        "X-OpenRouter-Title": "AryanAI",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: messages,
+        temperature: 0.7,
+        max_tokens: 1500
+      })
+    });
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(`API error: ${response.status} - ${err.slice(0, 100)}`);
+    }
+    const data = await response.json();
+    return data.choices[0].message.content;
+  }
+
+  function buildUserContent(text, imageObj) {
+    const parts = [];
+    if (text && text.trim()) parts.push({ type: "text", text: text.trim() });
+    if (imageObj && imageObj.value) {
+      parts.push({ type: "image_url", image_url: { url: imageObj.value } });
+    }
+    if (parts.length === 0) parts.push({ type: "text", text: "Hello" });
+    return parts;
+  }
+
+  async function sendMessage() {
+    if (isWaiting) return;
+    const rawText = messageInput.value;
+    const imageToSend = currentImageData ? { ...currentImageData } : null;
+    if ((!rawText || rawText.trim() === "") && !imageToSend) return;
+
+    const userText = rawText || "";
+    const userContent = buildUserContent(userText, imageToSend);
+    const userMsg = { role: "user", content: userContent };
+    conversationHistory.push(userMsg);
+
+    const displayText = userText.trim() !== "" ? userText : "📷 [image attached]";
+    const uiImage = imageToSend ? imageToSend.value : null;
+    addMessageToUI("user", displayText, uiImage);
+
+    currentImageData = null;
+    updatePreview(null);
+    messageInput.value = '';
+    isWaiting = true;
+    sendBtn.disabled = true;
+    messageInput.disabled = true;
+    showTyping();
+
+    try {
+      const assistantReply = await callAryanAI(conversationHistory);
+      const assistantMsg = { role: "assistant", content: assistantReply };
+      conversationHistory.push(assistantMsg);
+      removeTyping();
+      addMessageToUI("assistant", assistantReply);
+      // Trim history if too long (keep system + last 18)
+      if (conversationHistory.length > 20) {
+        conversationHistory = [conversationHistory[0], ...conversationHistory.slice(-18)];
+      }
+    } catch (err) {
+      removeTyping();
+      addMessageToUI("assistant", `⚠️ Error: ${err.message}. Please check API key.`);
+    } finally {
+      isWaiting = false;
+      sendBtn.disabled = false;
+      messageInput.disabled = false;
+      messageInput.focus();
+      scrollToBottom();
+    }
+  }
+
+  function updatePreview(src) {
+    previewContainer.innerHTML = '';
+    if (!src) return;
+    const img = document.createElement('img');
+    img.src = src;
+    img.className = 'preview-thumb';
+    const removeBtn = document.createElement('button');
+    removeBtn.innerHTML = '<i class="fas fa-trash-alt" style="color:#d4af37;"></i>';
+    removeBtn.style.background = 'none';
+    removeBtn.style.border = 'none';
+    removeBtn.style.cursor = 'pointer';
+    removeBtn.onclick = () => {
+      currentImageData = null;
+      updatePreview(null);
+    };
+    previewContainer.appendChild(img);
+    previewContainer.appendChild(removeBtn);
+  }
+
+  async function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+    });
+  }
+
+  // Event listeners
+  imageUploadInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { alert("Only images"); return; }
+    try {
+      const b64 = await fileToBase64(file);
+      currentImageData = { type: "base64", value: b64 };
+      updatePreview(b64);
+    } catch(err) { alert("Error loading image"); }
+    imageUploadInput.value = '';
+  });
+
+  imageUrlBtn.addEventListener('click', () => {
+    let url = prompt("Enter image URL (https://):");
+    if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+      currentImageData = { type: "url", value: url };
+      updatePreview(url);
+    } else if (url) alert("Valid HTTP/HTTPS URL required");
+  });
+
+  sendBtn.addEventListener('click', sendMessage);
+  messageInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && !isWaiting) { e.preventDefault(); sendMessage(); }
+  });
+  newChatBtn.addEventListener('click', resetChat);
+
+  // Start app
+  askUsernameForever();
+</script>
+</body>
+</html>
